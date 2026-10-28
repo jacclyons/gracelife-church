@@ -1,7 +1,8 @@
 /**
- * SEO copy and structured data for /biblical-counseling. The FAQ answers restate
- * what the page already says: Google ignores (and can penalize) structured data
- * that isn't backed by visible content, so update both together.
+ * SEO copy and structured data for /biblical-counseling and its More Info page.
+ * The FAQ answers restate what each page already says: Google ignores (and can
+ * penalize) structured data that isn't backed by visible content, so update both
+ * together, and keep each FAQ with the page that shows its answer.
  */
 import {
   CHURCH_ADDRESS,
@@ -23,12 +24,22 @@ export const COUNSELING_EMAIL = "Parker@gracelifedecatur.org"
 export const COUNSELING_PORTAL_URL =
   "https://biblicare.net/Site/Access/Login?KeyID=EBCAC141-1224-490B-B7F5-27852787"
 
+export const COUNSELING_PORTAL_LABEL = "Request Care"
+
 /** Page <title>; the root template appends " | GraceLife Church". */
 export const COUNSELING_TITLE = "Biblical Counseling in Decatur, AL"
 
 /** ~155 chars for meta description SERP display. */
 export const COUNSELING_META_DESCRIPTION =
   "Biblical counseling in Decatur, AL at GraceLife Church: Christ-centered help from Scripture for marriage, grief, anxiety & depression. Free to attenders."
+
+/** Second page: what counseling is and isn't, how it works, and crisis help. */
+export const COUNSELING_MORE_INFO_PATH = `${COUNSELING_PATH}/more-info`
+
+export const COUNSELING_MORE_INFO_TITLE = "How Biblical Counseling Works"
+
+export const COUNSELING_MORE_INFO_DESCRIPTION =
+  "What biblical counseling at GraceLife Church in Decatur, AL is and isn't, how the process works, and who to call if you or someone you love is in danger."
 
 /** Full who/where/what paragraph for Open Graph and JSON-LD. */
 export const COUNSELING_LONG_DESCRIPTION =
@@ -103,6 +114,7 @@ const AREA_SERVED = [
   { "@type": "AdministrativeArea", name: "North Alabama" },
 ]
 
+/** Answered on the main counseling page. */
 const COUNSELING_FAQS = [
   {
     question: "What is biblical counseling?",
@@ -129,6 +141,10 @@ const COUNSELING_FAQS = [
     answer:
       "Counseling is free for members, regular attenders, and active participants of GraceLife Church; you may need to purchase study materials for your own use. For those who remain members or attenders of another church, a suggested donation of $60 per session helps offset facility and administrative costs. Donations go directly to GraceLife Church and are not tax-deductible. Financial hardship options are available on request, and no one is turned away because they cannot pay.",
   },
+]
+
+/** Answered on the More Info page. */
+const COUNSELING_MORE_INFO_FAQS = [
   {
     question: "Are your counselors licensed therapists?",
     answer:
@@ -158,10 +174,10 @@ const COUNSELING_FAQS = [
 
 /**
  * Schema.org graph for the counseling page: the page itself (with its FAQ), a
- * breadcrumb, the counseling Service offered by the church, and the "How It Works"
- * steps. The church node comes from the root layout and is referenced by @id.
+ * breadcrumb, and the counseling Service offered by the church. The church node
+ * comes from the root layout and is referenced by @id.
  */
-export function counselingJsonLd(steps: readonly { title: string; body: string }[]) {
+export function counselingJsonLd() {
   const base = getSiteUrl()
   const url = `${base}${COUNSELING_PATH}`
   const church = { "@id": churchId() }
@@ -259,7 +275,7 @@ export function counselingJsonLd(steps: readonly { title: string; body: string }
         },
         availableChannel: {
           "@type": "ServiceChannel",
-          name: "Request Care",
+          name: COUNSELING_PORTAL_LABEL,
           serviceUrl: COUNSELING_PORTAL_URL,
           availableLanguage: { "@type": "Language", name: "English", alternateName: "en" },
           servicePhone: {
@@ -312,6 +328,54 @@ export function counselingJsonLd(steps: readonly { title: string; body: string }
             itemOffered: { "@type": "Service", name: `Biblical counseling for ${name.toLowerCase()}` },
           })),
         },
+      },
+    ],
+  }
+}
+
+/**
+ * Schema.org graph for the More Info page: the page (with its FAQ), a breadcrumb
+ * under the counseling page, and the "How It Works" steps. The Service node lives
+ * on the counseling page and is referenced by @id.
+ */
+export function counselingMoreInfoJsonLd(steps: readonly { title: string; body: string }[]) {
+  const base = getSiteUrl()
+  const counselingUrl = `${base}${COUNSELING_PATH}`
+  const url = `${base}${COUNSELING_MORE_INFO_PATH}`
+  const church = { "@id": churchId() }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["WebPage", "FAQPage"],
+        "@id": `${url}#webpage`,
+        url,
+        name: `${COUNSELING_MORE_INFO_TITLE} | ${SITE_NAME}`,
+        description: COUNSELING_MORE_INFO_DESCRIPTION,
+        inLanguage: "en-US",
+        isPartOf: { "@id": `${base}/#website` },
+        publisher: church,
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        about: [
+          { "@id": `${counselingUrl}#service` },
+          { "@type": "Thing", name: "Biblical counseling" },
+          { "@type": "Thing", name: "Crisis resources" },
+        ],
+        mainEntity: COUNSELING_MORE_INFO_FAQS.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: base },
+          { "@type": "ListItem", position: 2, name: "Biblical Counseling", item: counselingUrl },
+          { "@type": "ListItem", position: 3, name: "More Info", item: url },
+        ],
       },
       {
         "@type": "HowTo",

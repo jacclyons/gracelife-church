@@ -3,21 +3,14 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { RefTagger } from "@/components/ref-tagger"
 import { Aurora, Waves } from "@/components/ambient"
+import { Scripture } from "@/components/scripture"
 import {
+  COUNSELING_MORE_INFO_PATH,
+  COUNSELING_PORTAL_LABEL as CARE_PORTAL_LABEL,
   COUNSELING_PORTAL_URL as CARE_PORTAL_URL,
   counselingJsonLd,
 } from "@/lib/counseling-seo"
-import {
-  BookOpen,
-  Users,
-  ShieldCheck,
-  Phone,
-  ArrowRight,
-  HandHeart,
-  Church,
-  Check,
-  X,
-} from "lucide-react"
+import { BookOpen, ArrowRight, HandHeart, Church } from "lucide-react"
 
 /**
  * Latin cross. Lucide's `Cross` is a Greek cross (plus-shaped) and reads as a
@@ -39,53 +32,6 @@ function CrossIcon({ className }: { className?: string }) {
     </svg>
   )
 }
-
-/**
- * Pull quote for Scripture. `tone` picks the palette for the section it sits in;
- * the centered variant drops the rule, since a left border reads as off-axis in
- * a centered block.
- */
-function Scripture({
-  reference,
-  tone = "onLight",
-  align = "left",
-  className = "",
-  children,
-}: {
-  reference: string
-  tone?: "onLight" | "onDark"
-  align?: "left" | "center"
-  className?: string
-  children: React.ReactNode
-}) {
-  const dark = tone === "onDark"
-  const centered = align === "center"
-
-  return (
-    <figure
-      className={[
-        centered ? "text-center" : "border-l-2 pl-5 sm:pl-6",
-        centered ? "" : dark ? "border-[#F5F3EE]/40" : "border-[#629E82]",
-        className,
-      ].join(" ")}
-    >
-      <blockquote
-        className={`font-serif text-xl md:text-2xl leading-relaxed ${dark ? "text-[#F5F3EE]/90" : "text-[#2C4061]/85"}`}
-      >
-        &ldquo;{children}&rdquo;
-      </blockquote>
-      <figcaption
-        className={`mt-3 text-xs font-semibold uppercase tracking-[0.2em] ${
-          dark ? "text-[#F5F3EE]/60" : "text-[#3F7660]"
-        }`}
-      >
-        {reference}
-      </figcaption>
-    </figure>
-  )
-}
-
-const CARE_PORTAL_LABEL = "Request Care"
 
 const commitments = [
   {
@@ -120,88 +66,14 @@ const commitments = [
   },
 ]
 
-const whatItIs = [
-  {
-    title: "Careful Listening",
-    detail: "Many questions before much of an answer, so counsel fits your actual life.",
-  },
-  {
-    title: "Intensely Practical",
-    detail: "Real work between sessions, not just conversation in the room.",
-  },
-  {
-    title: "A Ministry of the Church",
-    detail: "Free to members, regular attenders, and active participants.",
-  },
-  {
-    title: "Confidential",
-    detail: "Carefully guarded, within the limits we state up front.",
-  },
-  {
-    title: "A Season, Not a Fixture",
-    detail: "Aimed at an end, leading back into the ordinary life of discipleship.",
-  },
-]
-
-const whatItIsnt = [
-  {
-    title: "Licensed Psychotherapy",
-    detail: "We are not mental health professionals or health care providers.",
-  },
-  {
-    title: "Medical Care",
-    detail: "We give no medical advice, and never advise changing a medication.",
-  },
-  {
-    title: "Legal or Financial Counsel",
-    detail: "For those matters, please see an independent professional.",
-  },
-  {
-    title: "A Dismissal of Suffering",
-    detail: "Real pain, physical illness, and trauma are taken seriously here.",
-  },
-  {
-    title: "An Emergency Service",
-    detail: "When someone is in danger, call 911 or 988 first, then tell us.",
-  },
-]
-
-const process = [
-  {
-    step: "01",
-    title: "Reach Out",
-    body: "Contact the church office and let us know you'd like counseling. There's no polished way to ask. A short email is enough.",
-  },
-  {
-    step: "02",
-    title: "Personal Data Inventory",
-    body: "You'll fill out our intake form before your first session. It helps your counselor understand your history and your situation before you sit down.",
-  },
-  {
-    step: "03",
-    title: "Informed Consent",
-    body: "Before counseling begins, you'll read and sign the Informed Consent Agreement, so nothing about how we counsel is a surprise to you.",
-  },
-  {
-    step: "04",
-    title: "Weekly Sessions",
-    body: "You'll meet with a counselor, usually weekly. Sessions involve listening, Scripture, prayer, and homework to work through between meetings. A trainee may observe, and an advocate may attend with you.",
-  },
-  {
-    step: "05",
-    title: "Conclusion & Discipleship",
-    body: "Counseling is a season, not a permanent arrangement. When it concludes, the goal is that you keep growing in the ordinary life of the church.",
-  },
-]
-
 export default function CounselingPage() {
   return (
     <main>
-      {/* Structured data: the counseling service, FAQ, breadcrumb, and steps below */}
+      {/* Structured data: the counseling service, FAQ, and breadcrumb */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(counselingJsonLd(process)).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(counselingJsonLd()).replace(/</g, "\\u003c"),
         }}
       />
       {/* Turns the Scripture references below into hover-to-read ESV links */}
@@ -233,7 +105,7 @@ export default function CounselingPage() {
           <p className="mt-6 md:mt-8 text-center font-serif text-lg md:text-2xl text-[#F5F3EE]/80">
             The biblical counseling ministry of GraceLife Church in Decatur, Alabama
           </p>
-          <div className="mt-8 md:mt-10 flex justify-center">
+          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center">
             <a
               href={CARE_PORTAL_URL}
               target="_blank"
@@ -243,6 +115,13 @@ export default function CounselingPage() {
               {CARE_PORTAL_LABEL}
               <ArrowRight className="w-4 h-4" />
             </a>
+            {/* What it is and isn't, how it works, and crisis numbers live on the second page */}
+            <Link
+              href={COUNSELING_MORE_INFO_PATH}
+              className="inline-flex items-center justify-center gap-2 border border-[#F5F3EE]/40 text-[#F5F3EE] px-8 sm:px-9 py-4 rounded-full font-medium hover:bg-[#F5F3EE]/10 transition-colors"
+            >
+              More Info
+            </Link>
           </div>
         </div>
         <Waves />
@@ -353,128 +232,6 @@ export default function CounselingPage() {
         </div>
       </section>
 
-      {/* What It Is / What It Isn't */}
-      <section id="what-it-is" className="relative pt-20 md:pt-28 pb-36 md:pb-48 px-6 bg-[#F5F3EE]">
-        {/* Background photo */}
-        <div
-          className="absolute inset-0 bg-cover bg-center md:bg-fixed"
-          style={{ backgroundImage: "url('/counseling/bg3.jpg')" }}
-          aria-hidden="true"
-        />
-        {/* Wash so the heading and closing note stay readable over the sun */}
-        <div className="absolute inset-0 bg-[#F5F3EE]/80" aria-hidden="true" />
-
-        <div className="relative max-w-5xl mx-auto">
-          <h2 className="text-4xl md:text-6xl text-[#2C4061] mb-10" data-reveal>
-            What Counseling Here Is, and What It Isn&rsquo;t
-          </h2>
-
-          <Scripture
-            reference="Colossians 3:16"
-            className="mb-14 max-w-3xl bg-[#F5F3EE]/85 backdrop-blur-sm rounded-r-3xl py-5 pr-6"
-          >
-            Let the word of Christ dwell in you richly, teaching and admonishing one another in all
-            wisdom.
-          </Scripture>
-
-          <div className="grid gap-6 md:gap-8 md:grid-cols-2" data-reveal-group>
-            {/* What It Is */}
-            <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-[0_30px_70px_-35px_rgba(44,64,97,0.45)] border border-white overflow-hidden">
-              <div className="flex items-center gap-3 px-6 md:px-8 py-5 bg-[#629E82]/10 border-b border-[#2C4061]/8">
-                <span className="w-9 h-9 rounded-full bg-[#629E82] text-white flex items-center justify-center flex-shrink-0">
-                  <Check className="w-5 h-5" strokeWidth={2.5} />
-                </span>
-                <h3 className="text-2xl md:text-3xl text-[#2C4061]">What It Is</h3>
-              </div>
-              <ul className="divide-y divide-[#2C4061]/8">
-                {whatItIs.map((item) => (
-                  <li key={item.title} className="flex gap-3 px-6 md:px-8 py-4">
-                    <Check className="w-4 h-4 mt-1 text-[#629E82] flex-shrink-0" strokeWidth={3} />
-                    <div>
-                      <p className="font-semibold text-[#2C4061]">{item.title}</p>
-                      <p className="text-sm text-[#5D5D5D] leading-relaxed mt-0.5">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* What It Isn't */}
-            <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-[0_30px_70px_-35px_rgba(44,64,97,0.45)] border border-white overflow-hidden">
-              <div className="flex items-center gap-3 px-6 md:px-8 py-5 bg-[#A45E59]/10 border-b border-[#2C4061]/8">
-                <span className="w-9 h-9 rounded-full bg-[#A45E59] text-white flex items-center justify-center flex-shrink-0">
-                  <X className="w-5 h-5" strokeWidth={2.5} />
-                </span>
-                <h3 className="text-2xl md:text-3xl text-[#2C4061]">
-                  What It Isn&rsquo;t
-                </h3>
-              </div>
-              <ul className="divide-y divide-[#2C4061]/8">
-                {whatItIsnt.map((item) => (
-                  <li key={item.title} className="flex gap-3 px-6 md:px-8 py-4">
-                    <X className="w-4 h-4 mt-1 text-[#A45E59] flex-shrink-0" strokeWidth={3} />
-                    <div>
-                      <p className="font-semibold text-[#2C4061]">{item.title}</p>
-                      <p className="text-sm text-[#5D5D5D] leading-relaxed mt-0.5">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <p className="text-[#5D5D5D] leading-[1.8] mt-8 max-w-3xl bg-[#F5F3EE]/85 backdrop-blur-sm rounded-3xl border border-white p-7" data-reveal>
-            We are certified through the{" "}
-            <strong className="text-[#2C4061]">ACBC</strong> (Association of Certified Biblical
-            Counselors) or <strong className="text-[#2C4061]">IBCD</strong> (Institute of Biblical
-            Counseling and Discipleship), or are working toward certification under supervision.
-            They are not licensed psychotherapists or mental health professionals, and should not
-            be expected to follow the methods of such specialists.
-          </p>
-        </div>
-        <Waves fill="#2C4061" />
-      </section>
-
-      {/* How It Works */}
-      <section id="how-it-works" className="relative overflow-hidden pt-16 md:pt-20 pb-36 md:pb-48 px-6 bg-[#2C4061]">
-        <Aurora tone="dark" />
-        <div className="relative max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-6xl text-[#F5F3EE] mb-6" data-reveal>How It Works</h2>
-          <p className="text-lg text-[#F5F3EE]/80 leading-[1.8] mb-10 max-w-2xl" data-reveal>
-            Nothing about the process is meant to be mysterious. Here is what to expect from the
-            first email to the last session.
-          </p>
-
-          <Scripture reference="James 1:22" tone="onDark" className="mb-14 max-w-2xl">
-            But be doers of the word, and not hearers only, deceiving yourselves.
-          </Scripture>
-
-          <div className="space-y-5" data-reveal-group>
-            {process.map((item) => (
-              <div
-                key={item.step}
-                className="flex gap-5 sm:gap-8 items-start bg-white/[0.06] backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-white/10"
-              >
-                <span className="font-serif text-3xl md:text-4xl text-[#F5F3EE]/40 w-10 md:w-12 flex-shrink-0 leading-none pt-1">
-                  {item.step}
-                </span>
-                <div>
-                  <h3 className="text-2xl md:text-3xl text-[#F5F3EE] mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#F5F3EE]/80 leading-[1.8]">{item.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <Waves />
-      </section>
-
       {/* Who It's For & Cost */}
       <section id="who-its-for" className="relative py-20 md:py-28 px-6 bg-[#F5F3EE]">
         {/* Background photo */}
@@ -483,7 +240,7 @@ export default function CounselingPage() {
           style={{ backgroundImage: "url('/counseling/bg2.jpg')" }}
           aria-hidden="true"
         />
-        {/* Wash to soften the sky behind the cards; solid at the top to meet the waves */}
+        {/* Wash to soften the sky behind the cards; solid at the top to meet the section above */}
         <div
           className="absolute inset-0 bg-gradient-to-b from-[#F5F3EE] via-[#F5F3EE]/40 to-[#F5F3EE]/40"
           aria-hidden="true"
@@ -535,58 +292,6 @@ export default function CounselingPage() {
               </Scripture>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* If You Are In Danger */}
-      <section id="crisis" className="py-20 md:py-28 px-6 bg-gradient-to-b from-white to-[#F5F3EE]">
-        <div className="max-w-4xl mx-auto bg-[#A45E59]/[0.07] border-l-4 border-[#A45E59] rounded-3xl p-7 sm:p-10 md:p-12" data-reveal>
-          <div className="flex items-start gap-3 mb-4">
-            <Phone className="w-7 h-7 text-[#A45E59] flex-shrink-0 mt-0.5" />
-            <h2 className="text-3xl md:text-4xl text-[#2C4061]">
-              If You Are In Danger
-            </h2>
-          </div>
-          <p className="text-[#5D5D5D] leading-relaxed mb-6">
-            Counseling is not an emergency service. If you or someone you love is in immediate
-            danger, or is at risk of harming themselves or someone else, please call for help
-            right now. Then tell us, because we want to walk with you through it.
-          </p>
-          {/* Each number is its own tappable row so it's easy to hit on a phone */}
-          <ul className="space-y-2">
-            {[
-              { label: "Emergency", number: "911", tel: "911" },
-              { label: "Suicide & Crisis Lifeline", number: "988", tel: "988", note: "call or text" },
-              {
-                label: "Alabama Domestic Violence Hotline",
-                number: "1-800-500-1119",
-                tel: "18005001119",
-              },
-              { label: "Morgan County DHR", number: "(256) 301-8800", tel: "12563018800" },
-            ].map((item) => (
-              <li key={item.label}>
-                <a
-                  href={`tel:${item.tel}`}
-                  className="flex flex-wrap items-baseline gap-x-2 gap-y-1 bg-white/70 rounded-2xl px-5 py-3.5 hover:bg-white transition-colors"
-                >
-                  <span className="font-semibold text-[#2C4061]">{item.label}:</span>
-                  <span className="text-[#A45E59] font-semibold underline">{item.number}</span>
-                  {item.note && (
-                    <span className="text-sm text-[#5D5D5D]">({item.note})</span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Scripture reference="Psalm 46:1" className="mt-6">
-            God is our refuge and strength, a very present help in trouble.
-          </Scripture>
-
-          <p className="text-sm text-[#5D5D5D]/90 leading-relaxed mt-6">
-            We follow written protocols for domestic abuse, child abuse reporting,
-            and risk of harm to self or others, in keeping with Alabama law and our duty to
-            protect the vulnerable.
-          </p>
         </div>
       </section>
 
