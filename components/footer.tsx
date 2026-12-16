@@ -8,6 +8,7 @@ const quickLinks = [
   { label: "Pastor's Pen", href: "https://accordingtoorder.substack.com/" },
   { label: "Calendar", href: "/calendar" },
   { label: "Resources", href: "/resources" },
+  { label: "Biblical Counseling", href: "/biblical-counseling" },
   { label: "Contact", href: "/contact" },
   { label: "Shirts and Pens", href: "https://gracelifedecatur.printful.me/" },
   { label: "Give", href: "#give" },
