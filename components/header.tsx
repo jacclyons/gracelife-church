@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Search, Menu, X, HandHeart } from "lucide-react"
+import { Search, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { siFacebook, siYoutube, siApplepodcasts, siSpotify } from "simple-icons/icons"
 

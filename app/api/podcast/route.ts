@@ -121,7 +121,6 @@ export async function GET() {
       
       const audioUrl = getEnclosureUrl(itemXml)
       const duration = getTextContent(itemXml, 'duration', 'itunes')
-      const episode = getTextContent(itemXml, 'episode', 'itunes')
       
       // Use Spotify show image for all episodes
       const episodeImage = channelImage
