@@ -8,7 +8,7 @@ import { siFacebook, siYoutube, siSpotify } from "simple-icons/icons"
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Visit GraceLife Church — confessional Reformed Baptist — 1311 19th Ave SE, Decatur, AL 35601. Phone, email, Sunday 10:30 AM & Wednesday 6 PM study.",
+    "Visit GraceLife Church — confessional Reformed Baptist — 1311 19th Ave SE, Decatur, AL 35601. Phone, email, Sunday 10:00 AM & Wednesday 6 PM study.",
   alternates: { canonical: "/contact" },
 }
 
@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen">
       <Header />
-      
+
       <PageHero title="Connect With Us">
         {/* Contact Info */}
         <p className="leading-loose">
@@ -29,10 +29,10 @@ export default function ContactPage() {
 
         {/* Social Media Icons */}
         <div className="flex items-center justify-center gap-6 mt-8">
-          <a 
-            href="https://www.facebook.com/GraceLifeChurchDecatur/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://www.facebook.com/GraceLifeChurchDecatur/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[#F5F3EE]/80 hover:text-[#F5F3EE] transition-colors"
             aria-label="Facebook"
           >
@@ -46,10 +46,10 @@ export default function ContactPage() {
               <path d={siFacebook.path} />
             </svg>
           </a>
-          <a 
-            href="https://www.youtube.com/@gracelifechurchdecatur" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://www.youtube.com/@gracelifechurchdecatur"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[#F5F3EE]/80 hover:text-[#F5F3EE] transition-colors"
             aria-label="YouTube"
           >
@@ -63,10 +63,10 @@ export default function ContactPage() {
               <path d={siYoutube.path} />
             </svg>
           </a>
-          <a 
-            href="https://open.spotify.com/show/5NAtfGfB9BEs5LCk1tnvd1?si=d46394a47b654587" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://open.spotify.com/show/5NAtfGfB9BEs5LCk1tnvd1?si=d46394a47b654587"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[#F5F3EE]/80 hover:text-[#F5F3EE] transition-colors"
             aria-label="Spotify"
           >
@@ -126,4 +126,3 @@ export default function ContactPage() {
     </main>
   )
 }
-
