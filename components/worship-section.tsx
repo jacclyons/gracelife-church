@@ -22,7 +22,7 @@ export function WorshipSection() {
           </div>
           <div className="px-4 md:px-8 relative z-10">
             <p className="text-white/90 text-lg md:text-xl leading-loose text-center tracking-wide">
-              10:00 AM – 11:20 PM CST<br />
+              10:00 AM – 11:20 AM CST<br />
               GraceLife Church<br />
               1311 19th Ave SE<br />
               Decatur, AL 35601
