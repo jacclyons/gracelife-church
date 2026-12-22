@@ -7,7 +7,7 @@ import { Aurora } from "@/components/ambient"
 export const metadata: Metadata = {
   title: "Calendar",
   description:
-    "GraceLife Church calendar — confessional Reformed Baptist congregation in Decatur, AL: Lord's Day worship, mid-week Bible study, and church life.",
+    "GraceLife Church calendar — confessional Reformed Baptist congregation in Decatur, AL: Lord's Day worship, Sunday School, and church life.",
   alternates: { canonical: "/calendar" },
 }
 

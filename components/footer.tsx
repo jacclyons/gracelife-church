@@ -73,7 +73,7 @@ export function Footer() {
               <p className="pt-2">
                 <span className="font-medium text-[#F5F3EE]">Sunday Service</span>
                 <br />
-                10:00 AM - 11:20 PM CST
+                10:00 AM - 11:20 AM CST
               </p>
             </address>
           </div>

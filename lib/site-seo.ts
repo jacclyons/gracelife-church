@@ -8,11 +8,11 @@ export const SEO_TAGLINE = "Find Grace · Find Truth · Find Life"
 
 /** Full positioning paragraph for Open Graph, JSON-LD, and rich snippets. */
 export const SEO_LONG_DESCRIPTION =
-  "GraceLife is a confessional Reformed Baptist church in Decatur, Alabama: we are united around the New Hampshire Confession of Faith as a public summary of biblical doctrine, while Scripture alone remains our supreme authority. That confessional identity places us in the historic Reformed Baptist stream—covenant theology, the Doctrines of Grace (Calvinistic soteriology), regenerate church membership, and believer's baptism—proclaimed through verse-by-verse expository preaching for the glory of God. We emphasize biblical order through meaningful membership, our Church Covenant, and faithful shepherding. Join us for Lord's Day worship Sundays at 10:00 AM and mid-week Bible study Wednesdays at 6 PM."
+  "GraceLife is a confessional Reformed Baptist church in Decatur, Alabama: we are united around the New Hampshire Confession of Faith as a public summary of biblical doctrine, while Scripture alone remains our supreme authority. That confessional identity places us in the historic Reformed Baptist stream—covenant theology, the Doctrines of Grace (Calvinistic soteriology), regenerate church membership, and believer's baptism—proclaimed through verse-by-verse expository preaching for the glory of God. We emphasize biblical order through meaningful membership, our Church Covenant, and faithful shepherding. Join us for Lord's Day worship Sundays at 10:00 AM, with Sunday School at 9:00 AM."
 
 /** ~155 chars for meta description SERP display. */
 export const SEO_META_DESCRIPTION =
-  "Confessional Reformed Baptist church in Decatur, AL: New Hampshire Confession, covenant theology, Doctrines of Grace, expository preaching. Sun 10:00 AM, Wed 6 PM."
+  "Confessional Reformed Baptist church in Decatur, AL: New Hampshire Confession, covenant theology, Doctrines of Grace, expository preaching. Sundays 10:00 AM."
 
 /** Topics for JSON-LD `knowsAbout` (doctrinal / search-relevant phrases). */
 export const SEO_KNOWS_ABOUT = [
