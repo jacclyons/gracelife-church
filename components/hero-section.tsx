@@ -56,6 +56,9 @@ export function HeroSection() {
               alt="GraceLife Church" 
               className="h-16 sm:h-20 md:h-28 w-auto mt-6 md:mt-8 opacity-90"/>
           </h1>
+          <p className="text-lg md:text-xl text-[#F5F3EE]/90 leading-relaxed lg:max-w-md animate-in fade-in duration-1000 ease-out">
+            A confessional Reformed Baptist church in Decatur, Alabama.
+          </p>
 
           <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 items-center gap-6 lg:flex">
             {videoLink("w-auto xl:w-125")}

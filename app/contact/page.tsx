@@ -8,7 +8,7 @@ import { siFacebook, siYoutube, siSpotify } from "simple-icons/icons"
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Visit GraceLife Church — confessional Reformed Baptist — 1311 19th Ave SE, Decatur, AL 35601. Phone, email, Sunday worship 10:00 AM, Sunday School 9:00 AM.",
+    "Visit GraceLife Church — confessional Reformed Baptist — 1311 19th Ave SE, Decatur, AL 35601. Phone, email, Sunday worship 10:00 AM, Sunday School 9:00 AM, Wednesday Bible study 6:00 PM.",
   alternates: { canonical: "/contact" },
 }
 

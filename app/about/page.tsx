@@ -8,7 +8,7 @@ import { PageHero } from "@/components/page-hero"
 import { Aurora } from "@/components/ambient"
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: { absolute: "About GraceLife Church | Decatur, AL" },
   description:
     "Meet GraceLife Church in Decatur, AL — a confessional Reformed Baptist congregation: staff, distinctives, New Hampshire Confession, and verse-by-verse expository ministry.",
   alternates: { canonical: "/about" },

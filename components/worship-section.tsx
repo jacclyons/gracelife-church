@@ -42,6 +42,10 @@ export function WorshipSection() {
                   <dt className="text-[#F5F3EE]/80">Sunday School</dt>
                   <dd className="text-2xl font-medium">9:00 AM</dd>
                 </div>
+                <div>
+                  <dt className="text-[#F5F3EE]/80">Wednesday Bible Study</dt>
+                  <dd className="text-2xl font-medium">6:00 PM</dd>
+                </div>
               </dl>
             </div>
 

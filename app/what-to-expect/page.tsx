@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page-hero"
 import { Aurora } from "@/components/ambient"
 
 export const metadata: Metadata = {
-  title: "What to Expect",
+  title: { absolute: "What to Expect on Sunday | GraceLife Church, Decatur, AL" },
   description:
     "Planning your first visit to GraceLife Church in Decatur, AL? Here's what to expect on a Sunday morning — intentional worship, warm community, and childcare through GraceLife Littles.",
   alternates: { canonical: "/what-to-expect" },
