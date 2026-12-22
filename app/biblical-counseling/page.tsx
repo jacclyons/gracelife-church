@@ -211,17 +211,13 @@ export default function CounselingPage() {
             ))}
           </div>
 
-          {/* Closing: the ground it all stands on */}
+          {/* Closing: Christ's invitation */}
           <div
             className="relative overflow-hidden mt-16 md:mt-24 rounded-3xl bg-[#2C4061] px-7 py-12 sm:p-14 md:p-20"
             data-reveal
           >
             <Aurora tone="dark" />
             <div className="relative max-w-3xl mx-auto">
-              <p className="font-serif text-[#F5F3EE] text-2xl md:text-4xl leading-snug mb-10 md:mb-12">
-                You are worse off than you dare admit, and more loved than you ever dared hope.
-                That is the ground every counseling conversation here stands on.
-              </p>
               <Scripture reference="Matthew 11:28-30" tone="onDark" align="center">
                 Come to me, all who labor and are heavy laden, and I will give you rest. Take my
                 yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will
