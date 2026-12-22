@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -33,6 +34,30 @@ function CrossIcon({ className }: { className?: string }) {
   )
 }
 
+const heartBehindIt = [
+  {
+    title: "God Has Given Us Help",
+    paragraphs: [
+      "We believe God has not left His people without that help. He has given us His Word, His Spirit, and His church.",
+      "Biblical counseling is simply the conviction that these are enough: that Scripture actually speaks to the struggles people carry through the door, and that God uses ordinary conversations shaped by His Word to change hearts.",
+    ],
+  },
+  {
+    title: "We Listen First",
+    paragraphs: [
+      "This is not advice-giving, and it is not a lecture. Counseling begins with careful listening.",
+      "A good counselor asks a great many questions before offering much of an answer, because loving someone well requires understanding them well (Proverbs\u00a018:13). Only then does the counselor bring Scripture to bear on what is actually there.",
+    ],
+  },
+  {
+    title: "The Heart Is the Goal",
+    paragraphs: [
+      "And the goal is not behavior management. Behavior matters, but the heart is where real change happens: what you love, what you fear, what you trust, what you are convinced is true about God.",
+      "When the heart is met by the gospel, the rest follows. Our aim is that you would find Christ sufficient, and be transformed by His Spirit into His likeness.",
+    ],
+  },
+]
+
 const commitments = [
   {
     icon: <BookOpen className="w-7 h-7" />,
@@ -63,6 +88,17 @@ const commitments = [
     body: "Biblical counseling does not wave away hard things. Grief, abuse, depression, addiction, medication, and physical illness are taken seriously, understood biblically, and met with truth and compassion.",
     verse: "Rejoice with those who rejoice, weep with those who weep.",
     reference: "Romans 12:15",
+  },
+]
+
+const counselors = [
+  {
+    name: "Parker Smith",
+    detail: "ACBC certified, marriage and reconciliation",
+  },
+  {
+    name: "Rebekah Higgins",
+    detail: "IBCD certified, pursuing ACBC certification",
   },
 ]
 
@@ -129,78 +165,81 @@ export default function CounselingPage() {
 
       {/* The Heart Behind It */}
       <section id="what-is-biblical-counseling" className="relative py-20 md:py-28 px-6 bg-[#F5F3EE]">
-        {/* Background photo */}
-        <div
-          className="absolute inset-0 bg-cover bg-center md:bg-fixed"
-          style={{ backgroundImage: "url('/counseling/bg1.jpg')" }}
-          aria-hidden="true"
-        />
-        {/* Wash so body copy stays readable over the photo; solid at the top so the
-            hero's waves flow straight into it */}
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-[#F5F3EE] via-[#F5F3EE]/75 to-[#F5F3EE]/75"
-          aria-hidden="true"
-        />
+        <div className="relative max-w-6xl mx-auto text-center">
+          {/* Opening: the need, beside the photo */}
+          <div className="grid gap-10 lg:gap-16 lg:grid-cols-2 items-center">
+            <div data-reveal>
+              <h2 className="text-4xl md:text-6xl text-[#2C4061] mb-8">The Heart Behind It</h2>
+              <p className="text-lg md:text-xl text-[#5D5D5D] leading-[1.8] mb-8">
+                Life in a fallen world breaks people. Marriages grow cold, grief settles in and
+                won&rsquo;t lift, anger surfaces in ways we swore it never would, anxiety tightens
+                its grip, and old sin patterns prove far more stubborn than we expected. Sooner or
+                later, most of us need someone to sit down with us and help.
+              </p>
+              <Scripture reference="Psalm 34:18" align="center">
+                The <span className="uppercase text-[0.85em] tracking-wide">Lord</span> is near to
+                the brokenhearted and saves the crushed in spirit.
+              </Scripture>
+            </div>
+            <div
+              className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-3xl shadow-[0_40px_80px_-40px_rgba(44,64,97,0.45)]"
+              data-reveal
+            >
+              <Image
+                src="/support.jpg"
+                alt="One hand reaching down toward another open, outstretched hand"
+                fill
+                // Wider than the box: the tall crop shows only about half the photo's width
+                sizes="(min-width: 1200px) 1020px, (min-width: 1024px) 85vw, 110vw"
+                quality={90}
+                className="object-cover object-[55%_50%]"
+              />
+            </div>
+          </div>
 
-        <div
-          className="relative max-w-3xl mx-auto bg-[#F5F3EE]/85 backdrop-blur-md rounded-[2rem] shadow-[0_40px_80px_-40px_rgba(44,64,97,0.35)] border border-white/70 p-7 sm:p-10 md:p-16"
-          data-reveal
-        >
-          <h2 className="text-4xl md:text-6xl text-[#2C4061] mb-10">
-            The Heart Behind It
-          </h2>
-          <div className="space-y-7 text-lg text-[#5D5D5D] leading-[1.85]">
-            <p>
-              Life in a fallen world breaks people. Marriages grow cold, grief settles in and
-              won't lift, anger surfaces in ways we swore it never would, anxiety tightens its
-              grip, and old sin patterns prove far more stubborn than we expected. Sooner or
-              later, most of us need someone to sit down with us and help.
-            </p>
+          {/* What we believe, how we listen, what we aim for */}
+          <div className="mt-16 md:mt-24 grid gap-12 lg:gap-12 lg:grid-cols-3" data-reveal-group>
+            {heartBehindIt.map((item) => (
+              <div key={item.title} className="border-t-2 border-[#629E82] pt-6">
+                <h3 className="text-2xl md:text-3xl text-[#2C4061] mb-4">{item.title}</h3>
+                <div className="space-y-4 text-lg text-[#5D5D5D] leading-[1.75]">
+                  {item.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
 
-            <Scripture reference="Psalm 34:18">
-              The <span className="uppercase text-[0.85em] tracking-wide">Lord</span> is near to the
-              brokenhearted and saves the crushed in spirit.
-            </Scripture>
-
-            <p>
-              We believe God has not left His people without that help. He has given us His Word,
-              His Spirit, and His church. Biblical counseling is simply the conviction that these
-              are enough: that Scripture actually speaks to the struggles people carry
-              through the door, and that God uses ordinary conversations shaped by His Word to
-              change hearts.
-            </p>
-            <p>
-              This is not advice-giving, and it is not a lecture. Counseling begins with careful
-              listening. A good counselor asks a great many questions before offering much of an
-              answer, because loving someone well requires understanding them well
-              (Proverbs&nbsp;18:13). Only then does the counselor bring Scripture to bear on what
-              is actually there.
-            </p>
-            <p>
-              And the goal is not behavior management. Behavior matters, but the heart is where
-              real change happens: what you love, what you fear, what you trust, what you
-              are convinced is true about God. When the heart is met by the gospel, the rest
-              follows. Our aim is that you would find Christ sufficient, and be transformed by His
-              Spirit into His likeness.
-            </p>
-            <p className="font-serif text-[#2C4061] text-2xl md:text-3xl leading-snug">
-              You are worse off than you dare admit, and more loved than you ever dared hope. That
-              is the ground every counseling conversation here stands on.
-            </p>
-
-            <Scripture reference="Matthew 11:28-30">
-              Come to me, all who labor and are heavy laden, and I will give you rest. Take my yoke
-              upon you, and learn from me, for I am gentle and lowly in heart, and you will find
-              rest for your souls. For my yoke is easy, and my burden is light.
-            </Scripture>
+          {/* Closing: the ground it all stands on */}
+          <div
+            className="relative overflow-hidden mt-16 md:mt-24 rounded-3xl bg-[#2C4061] px-7 py-12 sm:p-14 md:p-20"
+            data-reveal
+          >
+            <Aurora tone="dark" />
+            <div className="relative max-w-3xl mx-auto">
+              <p className="font-serif text-[#F5F3EE] text-2xl md:text-4xl leading-snug mb-10 md:mb-12">
+                You are worse off than you dare admit, and more loved than you ever dared hope.
+                That is the ground every counseling conversation here stands on.
+              </p>
+              <Scripture reference="Matthew 11:28-30" tone="onDark" align="center">
+                Come to me, all who labor and are heavy laden, and I will give you rest. Take my
+                yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will
+                find rest for your souls. For my yoke is easy, and my burden is light.
+              </Scripture>
+            </div>
           </div>
         </div>
       </section>
 
       {/* What We're Committed To */}
-      <section id="commitments" className="relative py-20 md:py-28 px-6 bg-white">
+      {/* Fades in from cream and back out, so it blends with the sections around it */}
+      <section
+        id="commitments"
+        className="relative py-20 md:py-28 px-6 bg-[linear-gradient(to_bottom,#F5F3EE,#FFFFFF_20rem,#FFFFFF_calc(100%_-_20rem),#F5F3EE)]"
+      >
         <Aurora />
-        <div className="relative max-w-6xl mx-auto">
+        <div className="relative max-w-6xl mx-auto text-center">
           <h2 className="text-4xl md:text-6xl text-[#2C4061] mb-12 md:mb-16" data-reveal>
             What We&rsquo;re Committed To
           </h2>
@@ -211,7 +250,7 @@ export default function CounselingPage() {
                 key={item.title}
                 className="bg-[#F5F3EE]/80 backdrop-blur-sm rounded-3xl p-7 sm:p-10 border border-white shadow-[0_25px_60px_-35px_rgba(44,64,97,0.35)]"
               >
-                <div className="flex items-center gap-4 mb-5">
+                <div className="flex flex-col items-center gap-4 mb-5">
                   <span className="w-12 h-12 rounded-full bg-white text-[#2C4061] flex items-center justify-center flex-shrink-0 [&_svg]:w-6 [&_svg]:h-6">
                     {item.icon}
                   </span>
@@ -232,6 +271,50 @@ export default function CounselingPage() {
         </div>
       </section>
 
+      {/* Who You'll Meet With */}
+      <section id="who-youll-meet-with" className="relative py-20 md:py-28 px-6 bg-[#F5F3EE]">
+        <div className="relative max-w-5xl mx-auto text-center">
+          <h2 className="text-4xl md:text-6xl text-[#2C4061] mb-12 md:mb-16" data-reveal>
+            Who You&rsquo;ll Meet With
+          </h2>
+
+          <div className="grid gap-6 md:gap-8 md:grid-cols-2" data-reveal-group>
+            {counselors.map((counselor) => (
+              <div
+                key={counselor.name}
+                className="bg-white/90 rounded-3xl p-7 sm:p-10 border border-white shadow-[0_25px_60px_-35px_rgba(44,64,97,0.35)]"
+              >
+                <h3 className="text-2xl md:text-3xl text-[#2C4061] mb-3">{counselor.name}</h3>
+                <p className="text-[#5D5D5D] leading-[1.8]">{counselor.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-10 md:mt-12 text-lg text-[#5D5D5D] leading-[1.8]" data-reveal>
+            We&rsquo;re a small and growing ministry, so we&rsquo;ll connect you with the right
+            person as we have room.
+          </p>
+
+          <div className="mt-10 md:mt-12 flex items-center justify-center gap-10 sm:gap-16" data-reveal>
+            <Image
+              src="/ibcd-logo.png"
+              alt="Institute of Biblical Counseling and Discipleship (IBCD)"
+              width={2880}
+              height={1241}
+              sizes="186px"
+              className="h-16 sm:h-20 w-auto"
+            />
+            <Image
+              src="/ACBC-logo.svg"
+              alt="Association of Certified Biblical Counselors (ACBC)"
+              width={301}
+              height={309}
+              className="h-28 sm:h-32 w-auto"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Who It's For & Cost */}
       <section id="who-its-for" className="relative py-20 md:py-28 px-6 bg-[#F5F3EE]">
         {/* Background photo */}
@@ -240,13 +323,14 @@ export default function CounselingPage() {
           style={{ backgroundImage: "url('/counseling/bg2.jpg')" }}
           aria-hidden="true"
         />
-        {/* Wash to soften the sky behind the cards; solid at the top to meet the section above */}
+        {/* Wash to soften the sky behind the cards; solid at both ends to blend into the
+            sections above and below */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#F5F3EE] via-[#F5F3EE]/40 to-[#F5F3EE]/40"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,#F5F3EE,rgb(245_243_238/0.4)_20rem,rgb(245_243_238/0.4)_calc(100%_-_16rem),#F5F3EE)]"
           aria-hidden="true"
         />
 
-        <div className="relative max-w-5xl mx-auto grid gap-8 md:grid-cols-2" data-reveal-group>
+        <div className="relative max-w-5xl mx-auto grid gap-8 md:grid-cols-2 text-center" data-reveal-group>
           <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-7 sm:p-10 shadow-[0_30px_70px_-35px_rgba(44,64,97,0.45)] border border-white">
             <h3 className="text-3xl md:text-4xl text-[#2C4061] mb-6">Who It&rsquo;s For</h3>
             <div className="space-y-4 text-[#5D5D5D] leading-[1.8]">
@@ -287,7 +371,7 @@ export default function CounselingPage() {
                 Financial hardship options are available on request. No one is turned away because
                 they cannot pay.
               </p>
-              <Scripture reference="Matthew 10:8" className="pt-1">
+              <Scripture reference="Matthew 10:8" align="center" className="pt-1">
                 You received without paying; give without pay.
               </Scripture>
             </div>

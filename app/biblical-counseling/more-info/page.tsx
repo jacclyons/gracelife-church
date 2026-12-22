@@ -185,14 +185,15 @@ export default function CounselingMoreInfoPage() {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-5xl mx-auto text-center">
           <h2 className="text-4xl md:text-6xl text-[#2C4061] mb-10" data-reveal>
             What Counseling Here Is, and What It Isn&rsquo;t
           </h2>
 
           <Scripture
             reference="Colossians 3:16"
-            className="mb-14 max-w-3xl bg-[#F5F3EE]/85 backdrop-blur-sm rounded-r-3xl py-5 pr-6"
+            align="center"
+            className="mb-14 max-w-3xl mx-auto bg-[#F5F3EE]/85 backdrop-blur-sm rounded-3xl py-5 px-6"
           >
             Let the word of Christ dwell in you richly, teaching and admonishing one another in all
             wisdom.
@@ -201,7 +202,7 @@ export default function CounselingMoreInfoPage() {
           <div className="grid gap-6 md:gap-8 md:grid-cols-2" data-reveal-group>
             {/* What It Is */}
             <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-[0_30px_70px_-35px_rgba(44,64,97,0.45)] border border-white overflow-hidden">
-              <div className="flex items-center gap-3 px-6 md:px-8 py-5 bg-[#629E82]/10 border-b border-[#2C4061]/8">
+              <div className="flex items-center justify-center gap-3 px-6 md:px-8 py-5 bg-[#629E82]/10 border-b border-[#2C4061]/8">
                 <span className="w-9 h-9 rounded-full bg-[#629E82] text-white flex items-center justify-center flex-shrink-0">
                   <Check className="w-5 h-5" strokeWidth={2.5} />
                 </span>
@@ -209,8 +210,8 @@ export default function CounselingMoreInfoPage() {
               </div>
               <ul className="divide-y divide-[#2C4061]/8">
                 {whatItIs.map((item) => (
-                  <li key={item.title} className="flex gap-3 px-6 md:px-8 py-4">
-                    <Check className="w-4 h-4 mt-1 text-[#629E82] flex-shrink-0" strokeWidth={3} />
+                  <li key={item.title} className="flex flex-col items-center gap-2 px-6 md:px-8 py-5">
+                    <Check className="w-4 h-4 text-[#629E82] flex-shrink-0" strokeWidth={3} />
                     <div>
                       <p className="font-semibold text-[#2C4061]">{item.title}</p>
                       <p className="text-sm text-[#5D5D5D] leading-relaxed mt-0.5">
@@ -224,7 +225,7 @@ export default function CounselingMoreInfoPage() {
 
             {/* What It Isn't */}
             <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-[0_30px_70px_-35px_rgba(44,64,97,0.45)] border border-white overflow-hidden">
-              <div className="flex items-center gap-3 px-6 md:px-8 py-5 bg-[#A45E59]/10 border-b border-[#2C4061]/8">
+              <div className="flex items-center justify-center gap-3 px-6 md:px-8 py-5 bg-[#A45E59]/10 border-b border-[#2C4061]/8">
                 <span className="w-9 h-9 rounded-full bg-[#A45E59] text-white flex items-center justify-center flex-shrink-0">
                   <X className="w-5 h-5" strokeWidth={2.5} />
                 </span>
@@ -234,8 +235,8 @@ export default function CounselingMoreInfoPage() {
               </div>
               <ul className="divide-y divide-[#2C4061]/8">
                 {whatItIsnt.map((item) => (
-                  <li key={item.title} className="flex gap-3 px-6 md:px-8 py-4">
-                    <X className="w-4 h-4 mt-1 text-[#A45E59] flex-shrink-0" strokeWidth={3} />
+                  <li key={item.title} className="flex flex-col items-center gap-2 px-6 md:px-8 py-5">
+                    <X className="w-4 h-4 text-[#A45E59] flex-shrink-0" strokeWidth={3} />
                     <div>
                       <p className="font-semibold text-[#2C4061]">{item.title}</p>
                       <p className="text-sm text-[#5D5D5D] leading-relaxed mt-0.5">
@@ -248,7 +249,7 @@ export default function CounselingMoreInfoPage() {
             </div>
           </div>
 
-          <p className="text-[#5D5D5D] leading-[1.8] mt-8 max-w-3xl bg-[#F5F3EE]/85 backdrop-blur-sm rounded-3xl border border-white p-7" data-reveal>
+          <p className="text-[#5D5D5D] leading-[1.8] mt-8 max-w-3xl mx-auto bg-[#F5F3EE]/85 backdrop-blur-sm rounded-3xl border border-white p-7" data-reveal>
             We are certified through the{" "}
             <strong className="text-[#2C4061]">ACBC</strong> (Association of Certified Biblical
             Counselors) or <strong className="text-[#2C4061]">IBCD</strong> (Institute of Biblical
@@ -263,14 +264,14 @@ export default function CounselingMoreInfoPage() {
       {/* How It Works */}
       <section id="how-it-works" className="relative overflow-hidden pt-16 md:pt-20 pb-36 md:pb-48 px-6 bg-[#2C4061]">
         <Aurora tone="dark" />
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-6xl text-[#F5F3EE] mb-6" data-reveal>How It Works</h2>
-          <p className="text-lg text-[#F5F3EE]/80 leading-[1.8] mb-10 max-w-2xl" data-reveal>
+          <p className="text-lg text-[#F5F3EE]/80 leading-[1.8] mb-10 max-w-2xl mx-auto" data-reveal>
             Nothing about the process is meant to be mysterious. Here is what to expect from the
             first email to the last session.
           </p>
 
-          <Scripture reference="James 1:22" tone="onDark" className="mb-14 max-w-2xl">
+          <Scripture reference="James 1:22" tone="onDark" align="center" className="mb-14 max-w-2xl mx-auto">
             But be doers of the word, and not hearers only, deceiving yourselves.
           </Scripture>
 
@@ -278,9 +279,9 @@ export default function CounselingMoreInfoPage() {
             {process.map((item) => (
               <div
                 key={item.step}
-                className="flex gap-5 sm:gap-8 items-start bg-white/[0.06] backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-white/10"
+                className="flex flex-col items-center gap-4 bg-white/[0.06] backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-white/10"
               >
-                <span className="font-serif text-3xl md:text-4xl text-[#F5F3EE]/40 w-10 md:w-12 flex-shrink-0 leading-none pt-1">
+                <span className="font-serif text-3xl md:text-4xl text-[#F5F3EE]/40 leading-none">
                   {item.step}
                 </span>
                 <div>
@@ -299,9 +300,9 @@ export default function CounselingMoreInfoPage() {
 
       {/* If You Are In Danger */}
       <section id="crisis" className="py-20 md:py-28 px-6 bg-gradient-to-b from-white to-[#F5F3EE]">
-        <div className="max-w-4xl mx-auto bg-[#A45E59]/[0.07] border-l-4 border-[#A45E59] rounded-3xl p-7 sm:p-10 md:p-12" data-reveal>
-          <div className="flex items-start gap-3 mb-4">
-            <Phone className="w-7 h-7 text-[#A45E59] flex-shrink-0 mt-0.5" />
+        <div className="max-w-4xl mx-auto bg-[#A45E59]/[0.07] border-t-4 border-[#A45E59] rounded-3xl p-7 sm:p-10 md:p-12 text-center" data-reveal>
+          <div className="flex flex-col items-center gap-3 mb-4">
+            <Phone className="w-7 h-7 text-[#A45E59] flex-shrink-0" />
             <h2 className="text-3xl md:text-4xl text-[#2C4061]">
               If You Are In Danger
             </h2>
@@ -326,7 +327,7 @@ export default function CounselingMoreInfoPage() {
               <li key={item.label}>
                 <a
                   href={`tel:${item.tel}`}
-                  className="flex flex-wrap items-baseline gap-x-2 gap-y-1 bg-white/70 rounded-2xl px-5 py-3.5 hover:bg-white transition-colors"
+                  className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 bg-white/70 rounded-2xl px-5 py-3.5 hover:bg-white transition-colors"
                 >
                   <span className="font-semibold text-[#2C4061]">{item.label}:</span>
                   <span className="text-[#A45E59] font-semibold underline">{item.number}</span>
@@ -337,7 +338,7 @@ export default function CounselingMoreInfoPage() {
               </li>
             ))}
           </ul>
-          <Scripture reference="Psalm 46:1" className="mt-6">
+          <Scripture reference="Psalm 46:1" align="center" className="mt-6">
             God is our refuge and strength, a very present help in trouble.
           </Scripture>
 
