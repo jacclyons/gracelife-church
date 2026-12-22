@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useEffect } from "react"
+import { PaperPlane } from "@/components/paper-plane"
 
 export function SubscribeSection() {
   const popupRef = useRef<Window | null>(null)
@@ -115,11 +116,7 @@ export function SubscribeSection() {
         </h2>
 
         <div className="flex justify-center mb-10">
-          <img 
-            src="/mail.svg" 
-            alt="" 
-            className="w-auto h-28 md:h-32 float-soft"
-          />
+          <PaperPlane className="w-full max-w-lg h-auto" />
         </div>
         
         <button

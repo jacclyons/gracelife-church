@@ -1,78 +1,86 @@
+import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { ArrowRight, Clock, MapPin } from "lucide-react"
+import { siApple, siGooglemaps } from "simple-icons"
 import { Waves } from "@/components/ambient"
-import { siGooglemaps, siApple } from "simple-icons"
 
+const maps = [
+  { label: "Google Maps", href: "https://maps.app.goo.gl/e3xLrBoh9hHnTPSX6", icon: siGooglemaps },
+  { label: "Apple Maps", href: "https://maps.apple/p/yf0ay2tLnTHrLI", icon: siApple },
+]
+
+/** Words sit on solid navy and the photo keeps its own side, so neither covers the other. */
 export function WorshipSection() {
-
   return (
-    <section
-      className="relative overflow-hidden bg-cover bg-center bg-scroll md:bg-fixed"
-      style={{ backgroundImage: "url('/sunday-morning.png')" }}
-    >
-      {/* Overlay to keep text readable */}
-      <div className="absolute inset-0 bg-[#1c2a40]/35" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-[#2C4061] text-[#F5F3EE]">
+      {/* Photo: above the text on phones, filling the right side on large screens */}
+      <div className="relative h-80 sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%] [mask-image:linear-gradient(to_bottom,#000_65%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent,#000_35%)]">
+        <Image
+          src="/sunday-morning.png"
+          alt="Preaching from the pulpit at GraceLife Church"
+          fill
+          sizes="(min-width: 1024px) 100vw, 150vw"
+          quality={90}
+          className="object-cover object-[48%_50%] brightness-125"
+        />
+        <div className="absolute inset-0 bg-[#2C4061]/25" aria-hidden="true" />
+      </div>
 
-      <div className="relative z-10">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 pt-24 pb-36 md:pt-36 md:pb-52" data-reveal>
-          <div className="relative z-10 mb-10 md:mb-12">
-            <h2 className="superXL">
-              SUNDAY<br></br>WORSHIP
-            </h2>
+      <div className="relative max-w-7xl mx-auto px-6 pt-6 pb-32 lg:pt-32 lg:pb-48">
+        <div className="lg:w-[46%] text-center lg:text-left" data-reveal>
+          <h2 className="text-5xl sm:text-6xl xl:text-7xl mb-10">Sunday Worship</h2>
+
+          <div className="inline-block text-left space-y-8">
+            <div className="flex gap-4">
+              <Clock className="w-6 h-6 mt-1 flex-shrink-0 text-[#9CC5B1]" aria-hidden="true" />
+              <dl className="flex flex-wrap gap-x-10 gap-y-5">
+                <div>
+                  <dt className="text-[#F5F3EE]/80">Worship</dt>
+                  <dd className="text-2xl font-medium">10:00 – 11:20 AM</dd>
+                </div>
+                <div>
+                  <dt className="text-[#F5F3EE]/80">Sunday School</dt>
+                  <dd className="text-2xl font-medium">9:00 AM</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex gap-4">
+              <MapPin className="w-6 h-6 mt-1 flex-shrink-0 text-[#9CC5B1]" aria-hidden="true" />
+              <div>
+                <address className="not-italic text-xl leading-relaxed">
+                  1311 19th Ave SE
+                  <br />
+                  Decatur, AL 35601
+                </address>
+                <div className="flex flex-wrap gap-3 mt-4">
+                  {maps.map((map) => (
+                    <a
+                      key={map.label}
+                      href={map.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#F5F3EE]/30 px-4 py-2 text-sm hover:bg-[#F5F3EE]/10 transition-colors"
+                    >
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                        <path d={map.icon.path} />
+                      </svg>
+                      {map.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="px-4 md:px-8 relative z-10">
-            <p className="text-white/90 text-lg md:text-xl leading-loose text-center tracking-wide">
-              10:00 AM – 11:20 AM CST<br />
-              GraceLife Church<br />
-              1311 19th Ave SE<br />
-              Decatur, AL 35601
-            </p>
-            <div className="flex gap-4 justify-center mt-8">
-              <Button
-                variant="outline"
-                asChild
-                size="icon-lg"
-                className="rounded-full bg-white/10 border-white/30 backdrop-blur-sm hover:bg-white/20"
-              >
-                <a
-                  href="https://maps.app.goo.gl/e3xLrBoh9hHnTPSX6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open in Google Maps"
-                  className="group"
-                >
-                  <svg className="w-5 h-5 fill-[#F5F3EE]/80 group-hover:fill-[#F5F3EE] transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d={siGooglemaps.path} />
-                  </svg>
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                asChild
-                size="icon-lg"
-                className="rounded-full bg-white/10 border-white/30 backdrop-blur-sm hover:bg-white/20"
-              >
-                <a
-                  href="https://maps.apple/p/yf0ay2tLnTHrLI"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open in Apple Maps"
-                  className="group"
-                >
-                  <svg className="w-5 h-5 fill-[#F5F3EE]/80 group-hover:fill-[#F5F3EE] transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d={siApple.path} />
-                  </svg>
-                </a>
-              </Button>
-            </div>
-            <div className="flex justify-center mt-8">
-              <Button
-                asChild
-                className="bg-[#F5F3EE] text-[#2C4061] hover:bg-white transition-colors px-9 py-6 text-base rounded-full"
-              >
-                <Link href="/what-to-expect">What to Expect</Link>
-              </Button>
-            </div>
+
+          <div className="mt-12">
+            <Link
+              href="/what-to-expect"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F5F3EE] text-[#2C4061] px-9 py-4 font-medium hover:bg-white transition-colors"
+            >
+              What to Expect
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>
