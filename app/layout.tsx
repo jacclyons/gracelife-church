@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Montserrat, Ovo } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { GiftPopup } from "@/components/gift-popup"
 import {
   churchJsonLd,
   getSiteUrl,
@@ -94,6 +95,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <GiftPopup />
         <Analytics />
       </body>
     </html>

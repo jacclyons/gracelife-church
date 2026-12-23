@@ -342,3 +342,292 @@
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Gift popup: a sealed envelope that keeps lifting its own flap, then opens.
+   --flap is the flap's angle (0 shut, 180 open). It is registered so it can be
+   animated once on the envelope and shared by the paper, lining and seal.
+--------------------------------------------------------------------------- */
+@property --flap {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.gift-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow-x: hidden;
+  /* Keeps the page still without hiding its scrollbar, which would widen the page
+     and shift it sideways. The dialog takes the scrolling itself: it is always 1px
+     too tall (below), because older browsers only contain scrolling that exists. */
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: none;
+  background: transparent;
+}
+
+.gift-dialog > div {
+  min-height: calc(100% + 1px);
+}
+
+.gift-dialog[open] {
+  animation: gift-arrive 700ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.gift-dialog::backdrop {
+  background: rgb(12 18 29 / 0.86);
+  animation: gift-dim 600ms ease-out both;
+}
+
+@keyframes gift-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gift-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+.gift-envelope {
+  position: relative;
+  flex-shrink: 0;
+  width: min(21rem, 78vw);
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  transition: margin-top 900ms cubic-bezier(0.3, 0.8, 0.3, 1);
+  animation: gift-restless 5s ease-in-out 900ms infinite;
+}
+
+/* Make headroom for the raised flap and cards */
+.gift-envelope[data-open="true"] {
+  margin-top: min(9.5rem, 36vw);
+  animation: gift-open 800ms cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+.gift-envelope > * {
+  position: absolute;
+  inset: 0;
+}
+
+.gift-back {
+  border-radius: 0.5rem;
+  background: #35557a;
+  box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / 0.6);
+}
+
+.gift-glow {
+  background: radial-gradient(ellipse 45% 50% at 50% 48%, #fff3cf, rgb(255 226 150 / 0.55) 45%, transparent);
+  opacity: calc(var(--flap) / 60deg);
+}
+
+.gift-pocket-sides {
+  z-index: 3;
+  border-radius: 0.5rem;
+  background: #e6e1d5;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.gift-pocket {
+  z-index: 3;
+  border-radius: 0.5rem;
+  background: linear-gradient(#f5f3ee, #ece8de);
+  clip-path: polygon(0 100%, 47% 49%, 50% 47.5%, 53% 49%, 100% 100%);
+}
+
+.gift-envelope > .gift-flap {
+  z-index: 4;
+  bottom: auto;
+  height: 62%;
+  transform-origin: top;
+  transform: perspective(56rem) rotateX(var(--flap));
+  backface-visibility: hidden;
+}
+
+.gift-envelope[data-open="true"] > .gift-flap {
+  animation: gift-flap-behind 800ms both;
+}
+
+.gift-flap-paper {
+  filter: drop-shadow(0 3px 4px rgb(44 64 97 / 0.35));
+}
+
+.gift-flap-paper > div {
+  height: 100%;
+  background: linear-gradient(#efebe2, #fbfaf7);
+}
+
+.gift-flap-paper > div,
+.gift-flap-lining {
+  border-radius: 0.5rem 0.5rem 0 0;
+  clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 98%, 47% 96%);
+}
+
+/* The inside of the flap faces away until it passes 90 degrees */
+.gift-envelope > .gift-flap-lining {
+  background: #629e82;
+  transform: perspective(56rem) rotateX(var(--flap)) rotateY(180deg);
+}
+
+.gift-flap-seal > span {
+  position: absolute;
+  left: 50%;
+  top: 92%;
+  display: grid;
+  place-items: center;
+  width: 19cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 48% 52% 50% 50% / 52% 49% 51% 48%;
+  background: radial-gradient(circle at 35% 30%, #5c9a7e, #3f7660 65%);
+  box-shadow:
+    0 3px 8px rgb(28 42 64 / 0.45),
+    inset 0 0 0 0.5cqw rgb(255 255 255 / 0.12),
+    inset 0 0 0 1.6cqw rgb(28 60 46 / 0.22);
+}
+
+.gift-flap-seal i {
+  width: 34%;
+  height: 54%;
+  background: #f5f3ee;
+  /* A plain cross; the church seal is too detailed to read at this size */
+  clip-path: polygon(40% 0, 60% 0, 60% 27%, 100% 27%, 100% 41%, 60% 41%, 60% 100%, 40% 100%, 40% 41%, 0 41%, 0 27%, 40% 27%);
+}
+
+.gift-envelope > .gift-card {
+  z-index: 2;
+  inset: 28% 24% auto;
+  height: 68%;
+  border-radius: 0.375rem;
+  background: #fbfaf7;
+  box-shadow: 0 4px 14px rgb(12 18 29 / 0.3);
+  transform-origin: 50% 100%;
+}
+
+.gift-envelope > .gift-card-left {
+  background: #2c4061;
+  --lean: -13deg;
+  --shift: -20%;
+}
+
+.gift-envelope > .gift-card-right {
+  background: #a9c8b9;
+  --lean: 13deg;
+  --shift: 20%;
+}
+
+.gift-card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqw;
+  padding: 11cqw 4cqw 0;
+  text-align: center;
+  color: #2c4061;
+}
+
+.gift-card-front > span {
+  font-family: var(--font-ovo), Georgia, serif;
+  font-size: 6.2cqw;
+  line-height: 1.15;
+}
+
+.gift-card-front > small {
+  font-size: 2.9cqw;
+  font-weight: 600;
+  color: #3f7660;
+}
+
+.gift-envelope[data-open="true"] > .gift-card {
+  animation: gift-card-rise 1000ms cubic-bezier(0.2, 0.9, 0.3, 1.08) 650ms both;
+}
+
+@keyframes gift-card-rise {
+  to {
+    top: -36%;
+    height: 104%;
+    transform: translateX(var(--shift, 0%)) rotate(var(--lean, 0deg));
+  }
+}
+
+/* Two small tries, one big one, then a rest */
+@keyframes gift-restless {
+  0%,
+  44%,
+  100% {
+    --flap: 0deg;
+    transform: none;
+  }
+  50% {
+    --flap: 20deg;
+    transform: rotate(-1.2deg);
+  }
+  55% {
+    --flap: 4deg;
+    transform: rotate(1.2deg);
+  }
+  61% {
+    --flap: 26deg;
+    transform: rotate(-1.5deg);
+  }
+  66% {
+    --flap: 6deg;
+    transform: rotate(1deg);
+  }
+  76% {
+    --flap: 58deg;
+    transform: translateY(-0.5rem);
+  }
+  86% {
+    --flap: 52deg;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes gift-open {
+  from {
+    --flap: var(--flap-from, 0deg);
+  }
+  to {
+    --flap: 180deg;
+  }
+}
+
+/* Once raised, the flap sits behind the cards */
+@keyframes gift-flap-behind {
+  0%,
+  60% {
+    z-index: 4;
+  }
+  61%,
+  100% {
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-dialog[open],
+  .gift-dialog::backdrop,
+  .gift-envelope {
+    animation: none;
+  }
+  .gift-envelope {
+    transition: none;
+  }
+  .gift-envelope[data-open="true"],
+  .gift-envelope[data-open="true"] > .gift-flap,
+  .gift-envelope[data-open="true"] > .gift-card {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
