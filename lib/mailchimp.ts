@@ -3,12 +3,12 @@ import { createHash } from "node:crypto"
 /**
  * What a brand-new gift contact becomes in Mailchimp:
  *   "transactional"  saved, but NOT subscribed to the newsletter
- *   "subscribed"     gets the newsletter (the popup must say so first)
+ *   "subscribed"     gets the newsletter (the note in gift-popup.tsx tells them so)
  *   "pending"        gets the newsletter after confirming by email
  * People already in the audience keep the status they have, so someone who
  * unsubscribed is never signed back up.
  */
-const NEW_CONTACT_STATUS: "transactional" | "subscribed" | "pending" = "transactional"
+const NEW_CONTACT_STATUS: "transactional" | "subscribed" | "pending" = "subscribed"
 const GIFT_TAG = "Gift cards"
 
 /** Adds or finds the contact, then tags it. Throws if Mailchimp doesn't accept it. */

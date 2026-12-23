@@ -193,7 +193,7 @@ export function GiftPopup() {
                 maxLength={254}
                 autoComplete="email"
                 aria-invalid={error ? true : undefined}
-                aria-describedby={error ? "gift-error" : undefined}
+                aria-describedby={error ? "gift-error gift-newsletter" : "gift-newsletter"}
                 className="w-full rounded-full border border-transparent bg-[#F5F3EE] px-6 py-3.5 text-base text-[#2C4061] outline-none focus-visible:ring-4 focus-visible:ring-[#629E82]"
               />
               {error && (
@@ -208,6 +208,9 @@ export function GiftPopup() {
               >
                 {status === "sending" ? "Opening\u2026" : "Open my gift"}
               </button>
+              <p id="gift-newsletter" className="mt-3 text-center text-sm text-[#F5F3EE]/85">
+                You’ll also get our newsletter. Unsubscribe anytime.
+              </p>
             </form>
           )}
           <button
