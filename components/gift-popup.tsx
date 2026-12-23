@@ -132,7 +132,7 @@ export function GiftPopup() {
       className="gift-dialog text-[#F5F3EE]"
     >
       <div
-        className="flex flex-col items-center justify-center px-6 pb-4 pt-6 sm:py-14"
+        className="flex flex-col items-center justify-center px-6 pb-4 pt-6 sm:[@media(min-height:50rem)]:py-14"
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
@@ -159,7 +159,7 @@ export function GiftPopup() {
           </div>
         </div>
 
-        <div className="mt-10 w-full max-w-sm text-center" aria-live="polite">
+        <div className="mt-6 w-full max-w-sm text-center [@media(min-height:50rem)]:mt-10" aria-live="polite">
           <h2 id="gift-title" className="text-4xl md:text-5xl">
             {isOpen ? "It\u2019s yours" : "A gift for you"}
           </h2>
