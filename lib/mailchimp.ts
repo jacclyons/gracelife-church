@@ -9,6 +9,10 @@ import { createHash } from "node:crypto"
  * unsubscribed is never signed back up.
  */
 const NEW_CONTACT_STATUS: "transactional" | "subscribed" | "pending" = "subscribed"
+/**
+ * A Mailchimp automation is meant to email the cards when this tag is added, so rename
+ * it in both places. That email is emails/gift-cards.html, pasted into Mailchimp by hand.
+ */
 const GIFT_TAG = "Gift cards"
 
 /** Adds or finds the contact, then tags it. Throws if Mailchimp doesn't accept it. */
