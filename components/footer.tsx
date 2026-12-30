@@ -135,6 +135,10 @@ export function Footer() {
                     <span className="block font-medium text-[#F5F3EE]">Sunday Worship</span>
                     10:00 AM - 11:20 AM
                   </p>
+                  <p>
+                    <span className="block font-medium text-[#F5F3EE]">Wednesday Bible Study</span>
+                    6:00 PM
+                  </p>
                 </div>
               </div>
               <a

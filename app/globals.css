@@ -320,6 +320,28 @@
   }
 }
 
+/* Header logo: letters fade in while the seal's ring turns. Timing is in header-logo.tsx. */
+@keyframes logo-letter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-ring {
+  from {
+    transform: rotate(-40deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-letter {
+    animation: logo-letter ease both;
+  }
+  .logo-ring {
+    animation: logo-ring ease-in-out both;
+  }
+}
+
 /* Slow vertical bob for decorative shapes. */
 @keyframes float-soft {
   0%,

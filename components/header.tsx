@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Search, Menu, X } from "lucide-react"
+import { HeaderLogo } from "@/components/header-logo"
 import { Button } from "@/components/ui/button"
 import { siFacebook, siYoutube, siApplepodcasts, siSpotify } from "simple-icons/icons"
 
@@ -19,6 +19,29 @@ const menuItems: { label: string; href: string; mobileOnly?: boolean }[] = [
   { label: "Give", href: "https://gracelife-church-426203.churchcenter.com/giving" },
 ]
 
+/**
+ * Three bars that fold into an X. All are drawn across the middle: closed, the outer two
+ * are shifted up and down; open, they slide back to the center and cross.
+ */
+function MenuIcon({ isOpen }: { isOpen: boolean }) {
+  const bar =
+    "origin-[12px_12px] transition-[translate,rotate,scale,opacity] duration-300 ease-in-out motion-reduce:transition-none"
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-4 h-4 mr-2"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 12h16" className={`${bar} ${isOpen ? "rotate-45" : "-translate-y-[6px]"}`} />
+      <path d="M4 12h16" className={`${bar} ${isOpen ? "scale-x-0 opacity-0" : ""}`} />
+      <path d="M4 12h16" className={`${bar} ${isOpen ? "-rotate-45" : "translate-y-[6px]"}`} />
+    </svg>
+  )
+}
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -26,12 +49,8 @@ export function Header() {
     <header className="absolute top-0 left-5 right-0 z-40 px-6 py-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center">
-          <Link href="/">
-            <img
-              src="/white-gracelife.svg"
-              alt="GraceLife Church"
-              className="h-15 md:h-20 w-auto"
-            />
+          <Link href="/" aria-label="GraceLife Church" className="block">
+            <HeaderLogo className="h-10 min-[360px]:h-12 md:h-14 lg:h-20" />
           </Link>
         </div>
 
@@ -88,27 +107,19 @@ export function Header() {
             <Link href="/biblical-counseling">Biblical Counseling</Link>
           </Button>
 
-          <Button variant="ghost" size="sm" className="rounded-full px-4 text-[#F5F3EE] hover:bg-white/10 hover:text-[#F5F3EE]">
-            <Search className="w-4 h-4 md:mr-2" />
-            <span className="hidden md:inline">Search</span>
-          </Button>
-
           <div className="relative">
             <Button
               variant="outline"
               size="sm"
-              className={`rounded-full px-4 border-transparent text-[#2C4061] shadow-none backdrop-blur-md transition-colors ${
+              className={`rounded-full px-4 border-transparent text-[#2C4061] hover:text-[#2C4061] shadow-none backdrop-blur-md transition-colors ${
                 isMenuOpen
                   ? "bg-[#F5F3EE] hover:bg-[#F5F3EE]"
                   : "bg-[#F5F3EE]/90 hover:bg-[#F5F3EE]"
               }`}
+              aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              {isMenuOpen ? (
-                <X className="w-4 h-4 mr-2" />
-              ) : (
-                <Menu className="w-4 h-4 mr-2" />
-              )}
+              <MenuIcon isOpen={isMenuOpen} />
               Menu
             </Button>
 
